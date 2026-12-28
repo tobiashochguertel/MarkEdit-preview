@@ -7805,6 +7805,19 @@ https://github.com/highlightjs/highlight.js/issues/2277`),i=e,r=t),n===void 0&&(
   grid-template-columns: 1fr 5px 1fr;
 }
 
+/*
+ * Grid items default to min-width: auto, which turns the editor's min-content
+ * width (the longest unwrapped line) into a floor for its track. Allow the
+ * tracks to shrink so unwrapped lines scroll inside the editor instead of
+ * squeezing the preview pane.
+ *
+ * Keep the track definition as \`1fr 5px 1fr\`: split-grid can only parse
+ * px, fr, % and auto values, not minmax().
+ */
+.markdown-container > * {
+  min-width: 0;
+}
+
 .markdown-gutter {
   grid-row: 1/-1;
   grid-column: 2;
